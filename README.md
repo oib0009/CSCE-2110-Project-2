@@ -1,6 +1,6 @@
 # CSCE 2110 Project 2: Smart Campus Navigation and Facility Analytics
 
-## Milestone 1
+## Final Submission
 
 ### Team Members
 - Olu
@@ -15,7 +15,7 @@ This C++ project loads campus data from the instructor-provided files and lets u
 
 - Data loading and validation
 - Custom facility hash table
-- Undirected campus graph with BFS
+- Undirected campus graph with BFS reachability, shortest paths, and connectivity reporting
 - Department tree and menu integration
 
 ## Team Responsibilities
@@ -23,18 +23,11 @@ This C++ project loads campus data from the instructor-provided files and lets u
 - Ash: Campus graph and BFS
 - Uriel: Department tree, menu, and overall integration
 
-## Main Menu
+## Final Menu
 
-- View all facilities
-- Search for a facility by ID
-- Display the campus graph
-- Display graph counts and building degrees
-- Find reachable buildings using BFS
-- Add a department
-- Search for a department
-- Display the department hierarchy
-- Display preorder traversal
-- Exit
+The Final menu uses the assignment's numbering: graph display, graph counts/degrees, BFS reachability, shortest path, and graph connectivity report are options 5, 6, 7, 8, and 17 respectively. Other options are reserved for the facility and department features.
+
+The graph uses an undirected adjacency list. BFS supports reachability and shortest paths; shortest paths display the complete route and number of connections. The connectivity report displays building and connection totals, all buildings tied for highest degree, isolated buildings, and connected components.
 
 ## Compilation and How To Run
 The program is written in C++. The program can be compiled using g++ with C++11.
@@ -74,5 +67,4 @@ The program loads the data files and shows any possible warnings before showing 
 - Validate menu input and avoid crashes
 - Keep README.md, CONTRIBUTIONS.txt, design_document.txt, and test_results.txt updated
 - Verify the project builds and runs in the UNT CSE CELL environment
-
 

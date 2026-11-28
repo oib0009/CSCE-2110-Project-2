@@ -1,0 +1,5 @@
+# BuildingA|BuildingB
+North Hall|East Hall
+East Hall|South Hall
+South Hall|West Hall
+West Hall|North Hall

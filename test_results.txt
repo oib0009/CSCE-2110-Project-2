@@ -157,3 +157,62 @@ Input: Add University, then menu options 7 and 9
 Expected: University has no parent, 0 children, depth 0, and is the only department in preorder traversal.
 Actual: Displayed University with parent None, 0 children, and depth 0. Preorder displayed only University.
 Result: Pass.
+
+ASHISH-1 - Final graph menu integration [Final]
+Input: Menu options 5, 6, and 7; use Observatory for the BFS start.
+Expected: Option 5 displays the loaded graph, option 6 displays graph counts and
+degrees, and option 7 reports Observatory at distance 0 with 1 of 7 buildings
+reachable.
+Actual: All three graph menu options displayed the expected information.
+Result: Pass.
+
+ASHISH-2 - Shortest path through sample graph [Final]
+Input: Menu option 8, Library, Engineering Building.
+Expected: Displays Library, Student Union, Science Building, and Engineering
+Building in order, with 3 connections.
+Actual: Displayed the expected shortest path with 3 connections.
+Result: Pass.
+
+ASHISH-3 - Shortest path tie-breaking [Final]
+Input: Menu option 8, Library, Gym.
+Expected: Uses the first shortest route in neighbor insertion order:
+Library, Student Union, Gym; 2 connections.
+Actual: Displayed Library, Student Union, Gym with 2 connections.
+Result: Pass.
+
+ASHISH-4 - Shortest-path edge cases [Final]
+Input: Menu option 8 with Library to Library; Observatory to Library; Missing
+Start to Library; and Library to Missing End.
+Expected: Same-building path has 0 connections; unreachable destination reports
+no path; unknown start and destination each produce an error.
+Actual: All four cases produced the expected result without crashing.
+Result: Pass.
+
+ASHISH-5 - Sample graph connectivity report [Final]
+Input: Menu option 17 using data/.
+Expected: 7 buildings, 6 connections, Student Union as highest degree (3),
+Observatory isolated, and 2 connected components.
+Actual: Reported all expected values.
+Result: Pass.
+
+ASHISH-6 - Connectivity report with tied highest degree [Final]
+Input: Menu option 17 using testdata/graph_tie/.
+Expected: Reports North Hall, East Hall, South Hall, and West Hall tied at
+degree 2; Observatory isolated; 2 connected components.
+Actual: Reported all four tied buildings, Observatory, and 2 components.
+Result: Pass.
+
+ASHISH-7 - Connectivity report with no buildings [Final]
+Input: Menu option 17 using testdata/graph_empty/.
+Expected: Reports zero buildings, zero connections, no highest-degree or
+isolated buildings, and 0 connected components without dividing by zero.
+Actual: Reported zero totals, None for highest degree and isolated buildings,
+and 0 connected components.
+Result: Pass.
+
+ASHISH-8 - Invalid menu input recovery [Final]
+Input: Enter 0, then abc, then option 18.
+Expected: Rejects both invalid choices, returns to the menu, and exits normally
+after option 18.
+Actual: Both invalid choices were rejected and the program exited normally.
+Result: Pass.

@@ -18,7 +18,11 @@ Smart Campus Navigation and Facility Analytics System.
 - FacilityHashTable starts with 17 buckets and uses separate chaining. Its hash
   updates the index as (index * 31 + character) % capacity. A collision is an
   accepted insertion into a nonempty bucket.
-- CampusGraph uses an undirected adjacency list and BFS.
+- CampusGraph uses an undirected adjacency list. BFS supports reachability and
+  shortest-path search with parent tracking; neighbor insertion order determines
+  which path is returned when several shortest paths exist. Its connectivity
+  report calculates degree leaders, isolated buildings, and connected components
+  from the same adjacency list.
 - DepartmentTree stores departments as a general tree.
 - DataLoader reads the four pipe-delimited files in the required order, ignores
   blank/comment lines, and skips malformed, duplicate, or inconsistent records.

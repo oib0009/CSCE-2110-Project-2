@@ -25,14 +25,22 @@ void displayMenu() {
     cout << "Smart Campus Menu:" << endl;
     cout << "1. View all facilities\n";
     cout << "2. Search facility by ID\n";
-    cout << "3. View campus graph\n";
-    cout << "4. Display graph counts and degrees\n";
-    cout << "5. Find reachable buildings (BFS)\n";
-    cout << "6. Add department\n";
-    cout << "7. Search department\n";
-    cout << "8. Display department hierarchy\n";
-    cout << "9. Run preorder traversal\n";
-    cout << "10. Exit\n";
+    cout << "3. Search facility by name\n";
+    cout << "4. Search facility by category\n";
+    cout << "5. View campus graph\n";
+    cout << "6. Display graph counts and degrees\n";
+    cout << "7. Find reachable buildings (BFS)\n";
+    cout << "8. Find shortest path (BFS)\n";
+    cout << "9. Add department\n";
+    cout << "10. Search department\n";
+    cout << "11. Display department hierarchy\n";
+    cout << "12. Preorder traversal\n";
+    cout << "13. Postorder traversal\n";
+    cout << "14. Level-order traversal\n";
+    cout << "15. Department statistics\n";
+    cout << "16. Facility category report\n";
+    cout << "17. Graph connectivity report\n";
+    cout << "18. Exit\n";
     cout << "Choose an option: ";
 }
 
@@ -42,8 +50,8 @@ bool readMenuOption(int& option) {
     if (!getline(cin, line)) return false;
     stringstream input(line);
     char extra;
-    if (!(input >> option) || (input >> extra) || option < 0 || option > 10) {
-        cout << "Error: Invalid input. Enter a number between 0 and 10." << endl;
+    if (!(input >> option) || (input >> extra) || option < 1 || option > 18) {
+        cout << "Error: Invalid input. Enter a number between 1 and 18." << endl;
         option = -1;
     }
     return true;
@@ -100,7 +108,7 @@ int main(int argc, char* argv[]) {
         displayMenu();
         if (!readMenuOption(option)) break;
 
-        if (option == 0 || option == 10) {
+        if (option == 18) {
             cout << "Exiting program." << endl;
             break;
         }
@@ -130,18 +138,25 @@ int main(int argc, char* argv[]) {
                 }
             }
         }
-        else if (option == 3) {
+        else if (option == 5) {
             graph.display();
         }
-        else if (option == 4) {
+        else if (option == 6) {
             graph.displayStats();
         }
-        else if (option == 5) {
+        else if (option == 7) {
             if (promptName("Enter starting building: ", name)) {
                 graph.bfs(name);
             }
         }
-        else if (option == 6) {
+        else if (option == 8) {
+            string destination;
+            if (promptName("Enter starting building: ", name) &&
+                promptName("Enter destination building: ", destination)) {
+                graph.shortestPath(name, destination);
+            }
+        }
+        else if (option == 9) {
             if (promptName("Enter department name: ",name )) {
                 string parentName = "None";
                 
@@ -158,16 +173,22 @@ int main(int argc, char* argv[]) {
                 }
             }
         }
-        else if (option == 7) {
+        else if (option == 10) {
             if (promptName("Enter department name: ", name)) {
                 departments.searchDepartment(name);
             }
         }
-        else if (option == 8) {
+        else if (option == 11) {
             departments.displayHierarchy();
         }
-        else if (option == 9) {
+        else if (option == 12) {
             departments.runPreorder();
+        }
+        else if (option == 17) {
+            graph.connectivityReport();
+        }
+        else {
+            cout << "This menu option has not been implemented yet." << endl;
         }
     }
     return 0;

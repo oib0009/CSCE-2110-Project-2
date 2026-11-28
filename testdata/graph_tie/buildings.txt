@@ -1,0 +1,6 @@
+# BuildingName
+North Hall
+East Hall
+South Hall
+West Hall
+Observatory
