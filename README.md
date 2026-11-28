@@ -25,9 +25,28 @@ This C++ project loads campus data from the instructor-provided files and lets u
 
 ## Final Menu
 
-The Final menu uses the assignment's numbering: graph display, graph counts/degrees, BFS reachability, shortest path, and graph connectivity report are options 5, 6, 7, 8, and 17 respectively. Other options are reserved for the facility and department features.
+1. View all facilities
+2. Search facility by ID
+3. Search facilities by complete name
+4. Search facilities by category
+5. View campus graph
+6. Display graph counts and degrees
+7. Find reachable buildings (BFS)
+8. Find shortest path (BFS)
+9. Add department
+10. Search department
+11. Display department hierarchy
+12. Preorder traversal
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+18. Exit
 
 The graph uses an undirected adjacency list. BFS supports reachability and shortest paths; shortest paths display the complete route and number of connections. The connectivity report displays building and connection totals, all buildings tied for highest degree, isolated buildings, and connected components.
+
+Facility name and category searches ignore capitalization and surrounding whitespace, display every exact match in file order, and report the match count. The category report groups capitalization variants, preserves the first accepted spelling, and displays counts and percentages.
 
 ## Compilation and How To Run
 The program is written in C++. The program can be compiled using g++ with C++11.
@@ -67,4 +86,3 @@ The program loads the data files and shows any possible warnings before showing 
 - Validate menu input and avoid crashes
 - Keep README.md, CONTRIBUTIONS.txt, design_document.txt, and test_results.txt updated
 - Verify the project builds and runs in the UNT CSE CELL environment
-

@@ -4,9 +4,12 @@
 #include "DataLoader.h"
 #include "DepartmentTree.h"
 #include "FacilityHashTable.h"
+#include "Utilities.h"
+#include <iomanip>
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <vector>
 
 using namespace std;
 
@@ -71,6 +74,73 @@ bool promptName(const string& prompt, string& name) {
 
 void displayFacility(const Facility& facility) {
     cout << facility.id << " | " << facility.name << " | " << facility.building << " | " << facility.category << endl;
+}
+
+void searchFacilities(const vector<Facility>& facilities,
+                      const string& query,
+                      bool searchByName) {
+    const string key = util::normalized(query);
+    size_t matches = 0;
+
+    for (const Facility& facility : facilities) {
+        const string& field = searchByName ? facility.name : facility.category;
+        if (util::normalized(field) == key) {
+            displayFacility(facility);
+            ++matches;
+        }
+    }
+
+    if (matches == 0) {
+        cout << "No facilities found matching "
+             << (searchByName ? "name: " : "category: ")
+             << trimInput(query) << endl;
+    }
+    cout << "Matching facilities: " << matches << endl;
+}
+
+void displayFacilityCategoryReport(const vector<Facility>& facilities) {
+    if (facilities.empty()) {
+        cout << "No facilities are available." << endl;
+        cout << "Total facilities: 0" << endl;
+        return;
+    }
+
+    struct CategoryCount {
+        string displayName;
+        size_t count;
+    };
+
+    vector<CategoryCount> categories;
+    for (const Facility& facility : facilities) {
+        const string key = util::normalized(facility.category);
+        size_t index = 0;
+        while (index < categories.size() &&
+               util::normalized(categories[index].displayName) != key) {
+            ++index;
+        }
+
+        if (index == categories.size()) {
+            CategoryCount category = {facility.category, 1};
+            categories.push_back(category);
+        } else {
+            ++categories[index].count;
+        }
+    }
+
+    const ios::fmtflags originalFlags = cout.flags();
+    const streamsize originalPrecision = cout.precision();
+    cout << "Category | Count | Percentage" << endl;
+    cout << fixed << setprecision(1);
+    for (const CategoryCount& category : categories) {
+        const double percentage =
+            100.0 * static_cast<double>(category.count) /
+            static_cast<double>(facilities.size());
+        cout << category.displayName << " | " << category.count
+             << " | " << percentage << "%" << endl;
+    }
+    cout.flags(originalFlags);
+    cout.precision(originalPrecision);
+    cout << "Total facilities: " << facilities.size() << endl;
 }
 
 int main(int argc, char* argv[]) {
@@ -138,6 +208,14 @@ int main(int argc, char* argv[]) {
                 }
             }
         }
+        else if (option == 3 || option == 4) {
+            const bool searchByName = option == 3;
+            if (promptName(searchByName ? "Enter facility name: "
+                                        : "Enter facility category: ",
+                           name)) {
+                searchFacilities(data.facilities, name, searchByName);
+            }
+        }
         else if (option == 5) {
             graph.display();
         }
@@ -183,6 +261,9 @@ int main(int argc, char* argv[]) {
         }
         else if (option == 12) {
             departments.runPreorder();
+        }
+        else if (option == 16) {
+            displayFacilityCategoryReport(data.facilities);
         }
         else if (option == 17) {
             graph.connectivityReport();

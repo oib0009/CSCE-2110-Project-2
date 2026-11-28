@@ -10,7 +10,10 @@ Olu:
 
 **Ashish Thapa — Campus Graph and BFS**
 
-I was responsible for implementing the Campus Graph and BFS features for Project 2. For the Final submission, I added shortest-path functionality using BFS with parent tracking and implemented the graph connectivity report. I also reviewed the integration of my graph functions with the Final menu and helped test the graph features. During testing, I identified and fixed [describe the actual bug you fixed].
+- Assigned area: campus graph, BFS reachability, shortest path, and connectivity report.
+- Final graph work includes BFS shortest-path search with parent tracking and a connectivity report that calculates degree leaders, isolated buildings, and connected components from the shared graph.
+- Integrated graph operations with the Final menu numbering: graph display (5), graph counts/degrees (6), BFS reachability (7), shortest path (8), and connectivity report (17).
+- Graph testing evidence, including shortest-path edge cases, tied maximum degrees, empty graphs, and menu input recovery, is recorded in test_results.txt.
 
 Uriel:
 - Assigned files/tasks: DepartmentTree.h/.cpp and main.cpp

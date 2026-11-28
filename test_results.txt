@@ -216,3 +216,44 @@ Expected: Rejects both invalid choices, returns to the menu, and exits normally
 after option 18.
 Actual: Both invalid choices were rejected and the program exited normally.
 Result: Pass.
+
+FINAL-1 - Facility name search [Final]
+Input: Menu option 3, enter " lab one " using testdata/category_case/.
+Expected: Displays both Lab One records in file order, ignoring capitalization
+and surrounding whitespace, and reports 2 matches.
+Actual: Displayed F101 then F102 and reported 2 matches.
+Result: Pass.
+
+FINAL-2 - Facility category search [Final]
+Input: Menu option 4, enter " COMPUTER LAB " using testdata/category_case/.
+Expected: Displays all three case-insensitive category matches in file order
+and reports 3 matches.
+Actual: Displayed F101, F102, and F104 and reported 3 matches.
+Result: Pass.
+
+FINAL-3 - Facility searches with no matches [Final]
+Input: Menu option 3 with "Room" and option 4 with "unknown" using data/.
+Expected: Complete-value matching returns no facilities for either query and
+reports a match count of 0.
+Actual: Both searches reported no matching facilities and a count of 0.
+Result: Pass.
+
+FINAL-4 - Facility category report grouping and percentages [Final]
+Input: Menu option 16 using testdata/category_case/.
+Expected: Groups Computer Lab and computer lab as "Computer Lab" with count 3
+and 75.0%; displays Classroom with count 1 and 25.0%; total 4.
+Actual: Reported those categories, first spelling, percentages, and total.
+Result: Pass.
+
+FINAL-5 - Facility report with no facilities [Final]
+Input: Menu option 16 using testdata/graph_empty/.
+Expected: States that no facilities are available and displays total zero.
+Actual: Displayed "No facilities are available." and "Total facilities: 0".
+Result: Pass.
+
+FINAL-6 - Warning-enabled C++11 build [Final]
+Input: From the project root, run
+g++ -std=c++11 -Wall -Wextra -pedantic -I include src/*.cpp -o campus.exe
+Expected: All project sources compile successfully without warnings or errors.
+Actual: Build completed successfully without warnings or errors.
+Result: Pass.

@@ -24,6 +24,10 @@ Smart Campus Navigation and Facility Analytics System.
   report calculates degree leaders, isolated buildings, and connected components
   from the same adjacency list.
 - DepartmentTree stores departments as a general tree.
+- Facility name and category searches scan accepted records in file order and
+  compare complete values case-insensitively after trimming. The category report
+  groups case-insensitive category names, preserves the first accepted spelling,
+  and calculates percentages from all accepted facilities.
 - DataLoader reads the four pipe-delimited files in the required order, ignores
   blank/comment lines, and skips malformed, duplicate, or inconsistent records.
 - Building and department names are checked case-insensitively for uniqueness.

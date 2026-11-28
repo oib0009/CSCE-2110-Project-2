@@ -1,0 +1,5 @@
+# FacilityID|FacilityName|BuildingName|Category
+F101|Lab One|Test Hall|Computer Lab
+F102|Lab One|Test Hall|computer lab
+F103|Class One|Test Hall|Classroom
+F104|Lab Annex|Test Hall|Computer Lab
