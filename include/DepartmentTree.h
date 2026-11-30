@@ -23,8 +23,12 @@ private:
     DepartmentNode* root; //Root node of the department tree.
 
     DepartmentNode* findNode(DepartmentNode* node, const string& name) const; //Function to find a department node by name.
-    void displayNode(DepartmentNode* node, int depth) const; //Function to display a department node and its children.
+    void displayNode(DepartmentNode* node, int depth) const; //Function to dicsplay a department node and its children.
     void preorderNode(DepartmentNode* node, vector<string>& result) const; //Function to perform a preorder traversal of the department tree.
+    void postorderNode(DepartmentNode* node, vector<string>& result) const; //Function to perform a postorder traveral of the department tree.
+    int countDepartments(DepartmentNode* node) const; //Function to count all departments
+    int countLeaves(DepartmentNode* node) const; //Function to count departments with no children.
+    int getHeight(DepartmentNode* node) const; //Function to get the height of the department tree.
     void deleteNode(DepartmentNode* node); //Function to delete a department node and its children.
 
 public:
@@ -37,6 +41,9 @@ public:
     void searchDepartment(const string& name) const; //Function to search for a department in the tree.
     void displayHierarchy() const; //Function to display the department hierarchy.
     void runPreorder() const; //Function to run a preorder traversal of the department tree.
+    void runPostorder() const; //Function to run postorder traversal.
+    void runLevelOrder() const; //Function to run a level order traversal.
+    void displayStatistics() const; //Function to display department tree statistics.
 };
 
 #endif

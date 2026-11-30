@@ -25,6 +25,7 @@ static string trimInput(const string& text) {
 
 //Displays menu with choices to choose from.
 void displayMenu() {
+    cout << endl;
     cout << "Smart Campus Menu:" << endl;
     cout << "1. View all facilities\n";
     cout << "2. Search facility by ID\n";
@@ -53,8 +54,8 @@ bool readMenuOption(int& option) {
     if (!getline(cin, line)) return false;
     stringstream input(line);
     char extra;
-    if (!(input >> option) || (input >> extra) || option < 1 || option > 18) {
-        cout << "Error: Invalid input. Enter a number between 1 and 18." << endl;
+    if (!(input >> option) || (input >> extra) || option < 0 || option > 18) {
+        cout << "Error: Invalid input. Enter a number between 0 and 18." << endl;
         option = -1;
     }
     return true;
@@ -178,10 +179,14 @@ int main(int argc, char* argv[]) {
         displayMenu();
         if (!readMenuOption(option)) break;
 
-        if (option == 18) {
+        cout << endl;
+
+        if (option == 0 || option == 18) {
             cout << "Exiting program." << endl;
             break;
         }
+
+        if (option == -1) continue;
 
         if (option == 1) {
             if (data.facilities.empty()) {
@@ -261,6 +266,15 @@ int main(int argc, char* argv[]) {
         }
         else if (option == 12) {
             departments.runPreorder();
+        }
+        else if (option == 13) {
+            departments.runPostorder();
+        }
+        else if (option == 14) {
+            departments.runLevelOrder();
+        }
+        else if (option == 15) {
+            departments.displayStatistics();
         }
         else if (option == 16) {
             displayFacilityCategoryReport(data.facilities);

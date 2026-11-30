@@ -5,6 +5,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <queue>
 
 using namespace std;
 
@@ -222,4 +223,111 @@ void DepartmentTree::runPreorder() const {
         cout << names[i];
     }
     cout<<endl;
+}
+
+//This performs a postorder traversal by visiting the children before the parent node.
+void DepartmentTree::postorderNode(DepartmentNode* node, vector<string>& result) const {
+    if (node == nullptr) return;
+
+    for (DepartmentNode* child : node->children) {
+        postorderNode(child, result);
+    }
+
+    result.push_back(node->name);
+}
+
+//This runs a postorder traversal and then displays the results with arrows between department names.
+void DepartmentTree::runPostorder() const {
+    if (root == nullptr) {
+        cout << "No departments are loaded." << endl;
+        return;
+    }
+    vector<string> names;
+    postorderNode(root, names);
+
+    for (size_t i = 0; i < names.size(); i++) {
+        if (i > 0) cout << " -> ";
+        cout << names[i];
+    }
+    cout << endl;
+}
+
+//This runs a level-order traversal using a queue to visit departments one level at a time.
+void DepartmentTree::runLevelOrder() const {
+    if (root == nullptr) {
+        cout << "No departments are loaded." << endl;
+        return;
+    }
+    queue<DepartmentNode*> nodes;
+    vector<string> names;
+    nodes.push(root);
+
+    //This visits each node and then adds its children to the queue.
+    while (!nodes.empty()) {
+        DepartmentNode* current = nodes.front();
+        nodes.pop();
+        names.push_back(current->name);
+        for (DepartmentNode* child : current->children) {
+            nodes.push(child);
+        }
+    }
+
+    //This displays the departments in level-order.
+    for (size_t i = 0; i < names.size(); i++) {
+        if (i > 0) cout << " -> ";
+        cout << names[i];
+    }
+    cout << endl;
+}
+
+//This counts the total number of departments in the tree recursively.
+int DepartmentTree::countDepartments(DepartmentNode* node) const {
+    if (node == nullptr) return 0;
+    int count = 1;
+    for (DepartmentNode* child : node->children) {
+        count += countDepartments(child);
+    }
+    return count;
+}
+
+//This counts the departments that don't have any children.
+int DepartmentTree::countLeaves(DepartmentNode* node) const {
+    if (node == nullptr) return 0;
+    if (node->children.empty()) return 1;
+    int count = 0;
+
+    for (DepartmentNode* child : node->children) {
+        count += countLeaves(child);
+    }
+
+    return count;
+}
+
+//This finds the height of the tree by finding the longest path from the root to a leaf.
+int DepartmentTree::getHeight(DepartmentNode* node) const {
+    if (node == nullptr) return -1;
+    int height = 0;
+
+    for (DepartmentNode* child : node->children) {
+        int childHeight = getHeight(child) + 1;
+        if (childHeight > height) {
+            height = childHeight;
+        }
+    }
+
+    return height;
+}
+
+//Finally this displays the total departments, number of leaves, and the height of the tree.
+void DepartmentTree::displayStatistics() const {
+    if (root == nullptr) {
+        cout << "No departments are loaded." << endl;
+        cout << "Total departments: 0" << endl;
+        cout << "Number of leaves: 0" << endl;
+        cout << "Tree height: N/A" << endl;
+        return;
+    }
+    cout << "Total departments: " << countDepartments(root) << endl;
+    cout << "Number of leaves: " << countLeaves(root) << endl;
+    cout << "Tree height: " << getHeight(root) << endl;
 }
