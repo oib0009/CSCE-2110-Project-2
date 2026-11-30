@@ -15,8 +15,12 @@ This C++ project loads campus data from the instructor-provided files and lets u
 
 - Data loading and validation
 - Custom facility hash table
+- Searching facility by ID, name, and category
 - Undirected campus graph with BFS reachability, shortest paths, and connectivity reporting
-- Department tree and menu integration
+- Department tree with preorder, postorder, and level order traversal
+- Department statistics that also includes total departments, number of leaves, and tree height
+- Facility category report
+- Menu integration and input validation
 
 ## Team Responsibilities
 - Olu: Data loading and facility hash table
@@ -43,7 +47,7 @@ This C++ project loads campus data from the instructor-provided files and lets u
 16. Facility category report
 17. Graph connectivity report
 18. Exit
-
+ 
 The graph uses an undirected adjacency list. BFS supports reachability and shortest paths; shortest paths display the complete route and number of connections. The connectivity report displays building and connection totals, all buildings tied for highest degree, isolated buildings, and connected components.
 
 Facility name and category searches ignore capitalization and surrounding whitespace, display every exact match in file order, and report the match count. The category report groups capitalization variants, preserves the first accepted spelling, and displays counts and percentages.
@@ -61,6 +65,7 @@ To run the program using the provided data files, use:
 ```
 To run using different data:
 ```bash
+./campus (data file directory goes here)
 ./campus testdata/hash_collision
 ./campus testdata/empty_tree
 ./campus testdata/missing_file
@@ -74,9 +79,9 @@ The program loads the data files and shows any possible warnings before showing 
 - testdata/ - Test files
 - .gitignore
 - CONTRIBUTIONS.txt - Team member contributions
-- README.md - Project information and building/running instruction
+- README.md - Project information and building/running instruction & plain text version included
 - design_document.txt - Data structure design details
-- test_results.txt - Milestone 1 testing results
+- test_results.txt - Milestone 1 and final submission testing results
 
 ## Important Requirements
 
