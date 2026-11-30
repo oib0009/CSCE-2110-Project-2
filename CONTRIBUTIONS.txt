@@ -18,10 +18,14 @@ Olu:
 Uriel:
 - Assigned files/tasks: DepartmentTree.h/.cpp and main.cpp
 - Implemented the department tree to organize and display department information.
+- Implemented preorder, postorder, and level order traversals
+- Implemented department statistics to display total num of departments, num of leaves, and tree height.
 - Created the main menu and interaction functionality
 - Integrated teammates components into main.cpp.
+- Improved menu functionality. 
 
 Shared work & review:
 - Reviewed each other's code to make sure that everything connected seamlessly.
 - Worked together to make sure requirements were met and communicated to resolve any issues and
 made changes as needed. 
+- Integrated additional features needed for final submission. 
