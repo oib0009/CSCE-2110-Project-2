@@ -50,6 +50,8 @@ This C++ project loads campus data from the instructor-provided files and lets u
  
 The graph uses an undirected adjacency list. BFS supports reachability and shortest paths; shortest paths display the complete route and number of connections. The connectivity report displays building and connection totals, all buildings tied for highest degree, isolated buildings, and connected components.
 
+The facility hash table uses 17 buckets and calculates the hash index using the formula (index * 31 + character) % capacity. Separate chaining is used to handle collisions by storing multiple facilities in the same bucket. Facility IDs are normalized before being stored or searched, and duplicate IDs are rejected.
+
 Facility name and category searches ignore capitalization and surrounding whitespace, display every exact match in file order, and report the match count. The category report groups capitalization variants, preserves the first accepted spelling, and displays counts and percentages.
 
 ## Compilation and How To Run
