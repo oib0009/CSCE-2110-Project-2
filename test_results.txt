@@ -257,3 +257,33 @@ g++ -std=c++11 -Wall -Wextra -pedantic -I include src/*.cpp -o campus.exe
 Expected: All project sources compile successfully without warnings or errors.
 Actual: Build completed successfully without warnings or errors.
 Result: Pass.
+
+Uriel-27 Postorder Traversal [Final] [10.4]
+Input: Menu option 13 using data
+Expected: Displays departments in postorder traversal order
+Actual: Displayed CS, EE, College of Engineering, Math, Physics, College of Science, Uni
+Result: Pass
+
+Uriel-28 Level Order Traversal [Final] [10.4]
+Input: Menu Option 14 using data
+Expected: Displays departments level by level
+Actual: Displayed Uni, CoE, CoS, CS, EE, Math, Physics
+Result: Pass
+
+Uriel-29 Department Stats [Final] [10.4]
+Input: Menu option 15 using data
+Expected: Displays 7 total departments, 4 leaves, tree height of 2
+Actual: Displays 7 total departments, 4 leaves, height of 2
+Result: Pass
+
+Uriel-30 Empty Department Tree [Final] [10.4]
+Input: Menu options 13, 14, 15 using empty tree data
+Expected: Message should displays indicating no departments loaded, Stats display 0 total departments, 0 leaves, N/A for tree height.
+Actual: Both traversals displayed no departments are loaded and stats displayed 0 for all and N/A for height.
+Result: Pass
+
+Uriel-31 Root only department tree [Final] [10.4]
+Input: Using empty tree data, menu option 9 then add University. Then menu options 13, 14, 15
+Expected: Both traversals should display University only. Stats should display 1 total depart. 1 leaf, height of 0.
+Actual: University added, then only displayed. Stats show 1 total department, 1 leaf, tree height of 0.
+Result: Pass
