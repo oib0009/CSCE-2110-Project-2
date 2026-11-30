@@ -23,7 +23,12 @@ Smart Campus Navigation and Facility Analytics System.
   which path is returned when several shortest paths exist. Its connectivity
   report calculates degree leaders, isolated buildings, and connected components
   from the same adjacency list.
-- DepartmentTree stores departments as a general tree.
+- DepartmentTree stores departments as a general tree, allowing each department to have multiple children.
+- Each department node stores its name, a pointer to its parent and a vector of pointers to its children.
+- Preorder traversal visits the parent before the children, postorder traversal visits children before parent. Both use recursion.
+- Level order traversal uses a queue to visit departments one level at a time.
+- Department Statistics use recursion to count total departments, also count departments with no children as well as find height of tree.
+- Tree heigh measured by num of edges from root to deepest leaf. Empty tree displays N/A, only root displays height of 0.
 - Facility name and category searches scan accepted records in file order and
   compare complete values case-insensitively after trimming. The category report
   groups case-insensitive category names, preserves the first accepted spelling,
@@ -48,6 +53,11 @@ Smart Campus Navigation and Facility Analytics System.
   by the warning details.
 - Empty data fields, duplicate IDs/names/connections, invalid references, and
   malformed field counts are rejected instead of being silently accepted.
+- Department tree rejects duplicate names, empty names, and departments with nonexistent parents.
+- Menu input is validated so that the user inputs a valid number between 0 and 18.
+- Invalid menu inputs display an error and then returns the user to the menu.
+- 0 or 18 allows program exit.
+- Department traversals and statistics can handle empty trees without crashing.
 
 6. Team responsibilities
 Refer to CONTRIBUTIONS.txt.
