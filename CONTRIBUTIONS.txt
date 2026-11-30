@@ -23,6 +23,8 @@ Uriel:
 - Created the main menu and interaction functionality
 - Integrated teammates components into main.cpp.
 - Improved menu functionality. 
+REFLECTION:
+I worked on the department tree, its traversals and statistics, and the main menu of the program. I also reviewed my teammates code and integrated their work into main.cpp to make sure everything worked together. One issue I dealt with was a mismatched return type for the function that counts departments, which I fixed by updating the header file. This project helped me better understand how different data structures can be used together. 
 
 Shared work & review:
 - Reviewed each other's code to make sure that everything connected seamlessly.
